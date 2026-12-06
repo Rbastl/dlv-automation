@@ -14,7 +14,7 @@ SOURCE = Path(".")
 DEST = Path("site-dist")
 STATIC_EXTENSIONS = {
     ".html", ".htm", ".css", ".js", ".svg", ".png", ".jpg", ".jpeg",
-    ".webp", ".gif", ".ico", ".txt", ".xml", ".webmanifest",
+    ".webp", ".gif", ".ico", ".txt", ".csv", ".xml", ".webmanifest",
     ".woff", ".woff2", ".ttf", ".otf", ".avif", ".mp4", ".pdf",
 }
 EXCLUDED_DIRS = {

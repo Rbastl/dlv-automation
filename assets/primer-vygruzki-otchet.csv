@@ -1,0 +1,5 @@
+﻿date;machine_id;valid_events;quantity_known;missing_events;unit
+2026-12-01;LINE-A;2;200;1;pcs
+2026-12-01;LINE-B;2;200;0;pcs
+2026-12-02;LINE-A;2;125;0;pcs
+2026-12-02;LINE-B;2;160;0;pcs
