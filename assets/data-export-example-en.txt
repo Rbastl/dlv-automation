@@ -1,0 +1,41 @@
+DLV Automation — synthetic data-export and reconciliation example
+
+This demonstration uses invented data, not a customer project. It shows how to define inputs, expected output and acceptance checks for a standalone informational software task.
+
+Files
+Source events:
+https://dlvautomation.ru/assets/primer-vygruzki-dannye.csv.txt
+Download name: primer-vygruzki-dannye.csv
+
+Expected daily report:
+https://dlvautomation.ru/assets/primer-vygruzki-otchet.csv.txt
+Download name: primer-vygruzki-otchet.csv
+
+The web paths end in .csv.txt; the page's CSV download links suggest .csv filenames. Both contain CSV text: UTF-8 with BOM, semicolon delimiter, one header row. Import event_id and machine_id as text. recorded_at includes an explicit +07:00 offset. quantity is an integer; unit=pcs means pieces.
+
+Rules for this dataset
+1. Group by calendar date in UTC+7 and machine_id. E006 at 00:15 on 2 December belongs to 2 December even though its UTC date is still 1 December.
+2. Exclude a repeated event_id only when every field is identical. E002 occurs twice with identical values. Conflicting records with the same ID require separate review; this example does not define a resolution for them.
+3. The empty quantity for E005 remains unknown. It increases missing_events and contributes nothing to quantity_known.
+4. E009 has a valid quantity of zero. It increases valid_events and adds zero to the known sum.
+5. quantity_known is a sum of known values, not proof of complete production totals.
+
+Acceptance checks
+10 source rows = 1 excluded identical duplicate + 8 events with known quantities + 1 event with a missing quantity.
+After duplicate removal there are 9 unique event IDs and 4 report rows.
+Sum of quantity_known = 200 + 200 + 125 + 160 = 685 pieces.
+Sum of valid_events = 8. Sum of missing_events = 1.
+For LINE-A on 1 December, 200 pieces are known and one event has a missing quantity. That group's complete total, and the complete period total, remain unknown until E005 is clarified.
+
+Enquiry template for your own task
+- Source platform, version and data owner:
+- Permitted redacted input sample and field/unit descriptions:
+- Required output format and example:
+- Timezone, duplicate/conflict and missing-value rules:
+- Acceptance sample, completeness checks and expected calculations:
+- Deliverables, access/permission boundaries and desired milestone:
+
+Send the task description and a permitted redacted example to thedlv.pro@gmail.com. Do not include passwords, access tokens or other people's personal data. Project scope and commercial terms require review of the actual task.
+
+English service page:
+https://dlvautomation.ru/en/plc-programming/#data-export-example
